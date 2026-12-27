@@ -2870,7 +2870,7 @@
     // Register Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('sw.js?v=14.1')
+        navigator.serviceWorker.register('sw.js?v=14.2')
           .then(function(reg) {
             reg.update();
             console.log('[PWA] Service Worker v13.0 active');
@@ -2961,5 +2961,191 @@
       startFifteenSecondActivityFeed();
     });
   </script>
+  <!-- ══ TEMPORARY WINTER SNOW THEME START (Set WINTER_SNOW_ENABLED = false or delete block to remove) ══ -->
+  <canvas id="winterSnowCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;"></canvas>
+  <script>
+    (function() {
+      var WINTER_SNOW_ENABLED = true;
+      var canvas = document.getElementById('winterSnowCanvas');
+      if (!WINTER_SNOW_ENABLED || !canvas || !canvas.getContext) {
+        if (canvas) canvas.style.display = 'none';
+        return;
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        canvas.style.display = 'none';
+        return;
+      }
+
+      var ctx = canvas.getContext('2d', { alpha: true });
+      var dpr = 1, width = 0, height = 0;
+      var flakes = [];
+      var rafId = null;
+      var lastTime = 0;
+      var elapsed = 0;
+
+      // Pre-render soft frost orb and delicate crystal sprites for ultra-lightweight 60/120fps rendering
+      function createOrbSprite(size) {
+        var c = document.createElement('canvas');
+        c.width = c.height = size;
+        var g = c.getContext('2d');
+        var half = size / 2;
+        var grad = g.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        grad.addColorStop(0.42, 'rgba(186, 230, 253, 0.78)');
+        grad.addColorStop(0.75, 'rgba(125, 211, 252, 0.34)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, size, size);
+        return c;
+      }
+
+      function createCrystalSprite(size) {
+        var c = document.createElement('canvas');
+        c.width = c.height = size;
+        var g = c.getContext('2d');
+        var half = size / 2;
+        var r = half * 0.78;
+
+        // Subtle glacial halo so crystal stays crisp on both white cards & dark banners
+        var halo = g.createRadialGradient(half, half, 0, half, half, half);
+        halo.addColorStop(0, 'rgba(147, 213, 255, 0.38)');
+        halo.addColorStop(0.7, 'rgba(125, 211, 252, 0.12)');
+        halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        g.fillStyle = halo;
+        g.fillRect(0, 0, size, size);
+
+        g.save();
+        g.translate(half, half);
+        g.strokeStyle = 'rgba(186, 230, 253, 0.96)';
+        g.shadowColor = 'rgba(14, 165, 233, 0.65)';
+        g.shadowBlur = 3;
+        g.lineWidth = Math.max(1.2, size * 0.055);
+        g.lineCap = 'round';
+        for (var i = 0; i < 6; i++) {
+          g.save();
+          g.rotate((Math.PI / 3) * i);
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.lineTo(0, -r);
+          g.moveTo(0, -r * 0.56);
+          g.lineTo(-r * 0.22, -r * 0.76);
+          g.moveTo(0, -r * 0.56);
+          g.lineTo(r * 0.22, -r * 0.76);
+          g.stroke();
+          g.restore();
+        }
+        g.fillStyle = '#ffffff';
+        g.beginPath();
+        g.arc(0, 0, Math.max(1.2, size * 0.06), 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return c;
+      }
+
+      var orbSprite = createOrbSprite(32);
+      var crystalSprite = createCrystalSprite(36);
+
+      function targetFlakeCount(w) {
+        if (w < 640) return 30;
+        return Math.min(50, Math.max(32, Math.floor(w / 26)));
+      }
+
+      function spawnFlake(randomY) {
+        var depth = 0.35 + Math.random() * 0.65; // 0.35 (far) -> 1.0 (near)
+        var isCrystal = Math.random() < 0.28;
+        var baseSize = isCrystal ? (8 + depth * 8) : (5.5 + depth * 6.5);
+        return {
+          x: Math.random() * (width || window.innerWidth),
+          y: randomY ? Math.random() * (height || window.innerHeight) : -20 - Math.random() * 40,
+          size: baseSize,
+          speedY: 22 + depth * 42 + Math.random() * 10,
+          windX: -4 + Math.random() * 10,
+          swayAmp: 10 + depth * 16,
+          swayFreq: 0.6 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.48 + depth * 0.38,
+          isCrystal: isCrystal,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.65
+        };
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var target = targetFlakeCount(width);
+        while (flakes.length < target) flakes.push(spawnFlake(true));
+        if (flakes.length > target) flakes.length = target;
+      }
+
+      function renderFrame(now) {
+        if (!lastTime) lastTime = now;
+        var dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        elapsed += dt;
+
+        // Reduce slightly on payment QR view so QR stays crystal-clear
+        var paymentView = document.getElementById('view-payment');
+        var onPayment = paymentView && paymentView.classList.contains('active');
+        canvas.style.opacity = onPayment ? '0.28' : '1';
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.speedY * dt;
+          f.x += (f.windX + Math.sin(elapsed * f.swayFreq + f.phase) * f.swayAmp) * dt;
+          if (f.isCrystal) f.rot += f.rotSpeed * dt;
+
+          if (f.y > height + 24) {
+            flakes[i] = spawnFlake(false);
+            continue;
+          }
+          if (f.x > width + 24) f.x = -24;
+          else if (f.x < -24) f.x = width + 24;
+
+          ctx.globalAlpha = f.alpha;
+          if (f.isCrystal) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.drawImage(crystalSprite, -f.size / 2, -f.size / 2, f.size, f.size);
+            ctx.restore();
+          } else {
+            ctx.drawImage(orbSprite, f.x - f.size / 2, f.y - f.size / 2, f.size, f.size);
+          }
+        }
+        ctx.globalAlpha = 1;
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function start() {
+        if (rafId !== null) return;
+        lastTime = 0;
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function stop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) stop();
+        else start();
+      });
+      start();
+    })();
+  </script>
+  <!-- ══ TEMPORARY WINTER SNOW THEME END ══ -->
 </body>
 </html>

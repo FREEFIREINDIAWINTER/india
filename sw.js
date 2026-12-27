@@ -1,5 +1,5 @@
-// Free Fire India PWA Service Worker v14.1
-const CACHE_NAME = 'ff-india-pwa-v14.1';
+// Free Fire India PWA Service Worker v14.2
+const CACHE_NAME = 'ff-india-pwa-v14.2';
 const STATIC_ASSETS = [
   './',
   './index.html',
