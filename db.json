@@ -9,7 +9,7 @@
       "bonus": "+10 Bonus",
       "category": "diamonds",
       "originalPrice": 80,
-      "discountPrice": 50,
+      "discountPrice": 24,
       "badge": "",
       "displayOrder": 1
     },
@@ -19,7 +19,7 @@
       "bonus": "+31 Bonus",
       "category": "diamonds",
       "originalPrice": 240,
-      "discountPrice": 120,
+      "discountPrice": 72,
       "badge": "POPULAR",
       "displayOrder": 2
     },
@@ -29,7 +29,7 @@
       "bonus": "+52 Bonus",
       "category": "diamonds",
       "originalPrice": 400,
-      "discountPrice": 200,
+      "discountPrice": 120,
       "badge": "",
       "displayOrder": 3
     },
@@ -39,7 +39,7 @@
       "bonus": "+106 Bonus",
       "category": "diamonds",
       "originalPrice": 800,
-      "discountPrice": 400,
+      "discountPrice": 240,
       "badge": "BEST VALUE",
       "displayOrder": 4
     },
@@ -49,7 +49,7 @@
       "bonus": "+218 Bonus",
       "category": "diamonds",
       "originalPrice": 1600,
-      "discountPrice": 800,
+      "discountPrice": 480,
       "badge": "",
       "displayOrder": 5
     },
@@ -59,7 +59,7 @@
       "bonus": "+560 Bonus",
       "category": "diamonds",
       "originalPrice": 4000,
-      "discountPrice": 2000,
+      "discountPrice": 1200,
       "badge": "MEGA PACK",
       "displayOrder": 6
     },
@@ -71,7 +71,7 @@
       "category": "passes",
       "image": "pass_w.png",
       "originalPrice": 160,
-      "discountPrice": 80,
+      "discountPrice": 48,
       "displayOrder": 7
     },
     {
@@ -82,7 +82,7 @@
       "category": "passes",
       "image": "pass_m.png",
       "originalPrice": 800,
-      "discountPrice": 400,
+      "discountPrice": 240,
       "displayOrder": 8
     },
     {
@@ -93,7 +93,7 @@
       "category": "passes",
       "image": "pass_w_lite.png",
       "originalPrice": 50,
-      "discountPrice": 25,
+      "discountPrice": 15,
       "displayOrder": 9,
       "outOfStock": true,
       "badge": "OUT OF STOCK"
@@ -104,7 +104,7 @@
       "desc": "Receive ₹100 Google Play Store credit.",
       "category": "redeem",
       "originalPrice": 100,
-      "discountPrice": 50,
+      "discountPrice": 30,
       "displayOrder": 10
     },
     {
@@ -113,7 +113,7 @@
       "desc": "Receive ₹300 Google Play Store credit.",
       "category": "redeem",
       "originalPrice": 300,
-      "discountPrice": 150,
+      "discountPrice": 90,
       "displayOrder": 11
     },
     {
@@ -122,7 +122,7 @@
       "desc": "Receive ₹500 Google Play Store credit.",
       "category": "redeem",
       "originalPrice": 500,
-      "discountPrice": 250,
+      "discountPrice": 150,
       "displayOrder": 12
     },
     {
@@ -131,7 +131,7 @@
       "desc": "Receive ₹1000 Google Play Store credit.",
       "category": "redeem",
       "originalPrice": 1000,
-      "discountPrice": 500,
+      "discountPrice": 300,
       "displayOrder": 13
     }
   ],
@@ -140,7 +140,7 @@
       "id": "b1",
       "image": "ad_banner1.jpg",
       "title": "Garena OB55 Exclusive Top Up",
-      "subtitle": "Get 50% Flat Discount on all Diamond Packs!",
+      "subtitle": "Get 70% Flat Discount on all Diamond Packs!",
       "active": true
     },
     {

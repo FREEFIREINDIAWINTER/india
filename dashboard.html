@@ -195,10 +195,10 @@
         <!-- Fallback if image failed to load -->
         <div class="hidden absolute inset-0 bg-gradient-to-t from-slate-900 to-slate-700/70 flex flex-col justify-end p-5">
           <h3 class="text-lg font-black text-white">Diamond Store</h3>
-          <p class="text-xs text-white/80">Direct direct server API top-ups with up to 50% discount bonus.</p>
+          <p class="text-xs text-white/80">Direct direct server API top-ups with flat 70% discount bonus.</p>
         </div>
         <div class="absolute top-3 right-3 bg-garena-red text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
-          50% OFF
+          70% OFF
         </div>
       </div>
 
@@ -215,7 +215,7 @@
         <div class="space-y-1 max-w-[70%]">
           <span class="text-[9px] font-black tracking-widest text-purple-700 uppercase bg-purple-200/50 px-2 py-0.5 rounded">Seasonal Pass</span>
           <h3 class="font-extrabold text-sm text-slate-800">Booyah & Membership Passes</h3>
-          <p class="text-[10px] text-slate-500 leading-relaxed">Level up badges and get premium monthly box rewards at 50% off.</p>
+          <p class="text-[10px] text-slate-500 leading-relaxed">Level up badges and get premium monthly box rewards at 70% off.</p>
         </div>
         <div class="text-2xl">🎫</div>
       </div>
@@ -233,7 +233,7 @@
         <div class="space-y-1 max-w-[70%]">
           <span class="text-[9px] font-black tracking-widest text-orange-700 uppercase bg-orange-200/50 px-2 py-0.5 rounded">Garena Store</span>
           <h3 class="font-extrabold text-sm text-slate-800">Google Play Redeem Codes</h3>
-          <p class="text-[10px] text-slate-500 leading-relaxed">Instant Google Play credit codes loaded directly at 50% flat discount.</p>
+          <p class="text-[10px] text-slate-500 leading-relaxed">Instant Google Play credit codes loaded directly at 70% flat discount.</p>
         </div>
         <!-- Official Google Play Logo (uploaded) -->
         <img src="gplay_logo.jpg" alt="Google Play" class="h-10 w-10 object-contain" />
@@ -257,7 +257,7 @@
           
           <div class="flex items-center justify-between bg-slate-50 border border-slate-200/60 rounded-xl px-4 py-3">
             <div>
-              <span class="block text-[10px] text-slate-500 uppercase">You Pay (50% Off)</span>
+              <span class="block text-[10px] text-slate-500 uppercase">You Pay (70% Off)</span>
               <span class="text-lg font-black text-garena-red" id="customPayAmount">₹0</span>
             </div>
             <span class="text-[10px] text-slate-400 line-through" id="customOriginalAmount">was ₹0</span>
@@ -456,24 +456,24 @@
 
     // Product lists definitions
     const DIAMOND_PACKS = [
-      { id: 'd1', diamonds: '100 Diamonds', bonus: '+10 Bonus', original: 80, discount: 70, badge: 'HOT' },
-      { id: 'd3', diamonds: '310 Diamonds', bonus: '+31 Bonus', original: 240, discount: 119, badge: '' },
-      { id: 'd4', diamonds: '520 Diamonds', bonus: '+52 Bonus', original: 400, discount: 199, badge: 'BEST VALUE' },
-      { id: 'd5', diamonds: '1060 Diamonds', bonus: '+106 Bonus', original: 800, discount: 399, badge: 'HOT' },
-      { id: 'd6', diamonds: '2180 Diamonds', bonus: '+218 Bonus', original: 1600, discount: 799, badge: 'MEGA PACK' },
-      { id: 'd7', diamonds: '5600 Diamonds', bonus: '+560 Bonus', original: 4000, discount: 2000, badge: 'SUPER SAVER' }
+      { id: 'd1', diamonds: '100 Diamonds', bonus: '+10 Bonus', original: 80, discount: 24, badge: 'HOT' },
+      { id: 'd3', diamonds: '310 Diamonds', bonus: '+31 Bonus', original: 240, discount: 72, badge: '' },
+      { id: 'd4', diamonds: '520 Diamonds', bonus: '+52 Bonus', original: 400, discount: 120, badge: 'BEST VALUE' },
+      { id: 'd5', diamonds: '1060 Diamonds', bonus: '+106 Bonus', original: 800, discount: 240, badge: 'HOT' },
+      { id: 'd6', diamonds: '2180 Diamonds', bonus: '+218 Bonus', original: 1600, discount: 480, badge: 'MEGA PACK' },
+      { id: 'd7', diamonds: '5600 Diamonds', bonus: '+560 Bonus', original: 4000, discount: 1200, badge: 'SUPER SAVER' }
     ];
 
     const PASS_PACKS = [
-      { id: 'p1', title: 'Weekly Pass Membership', original: 159, discount: 79, image: 'pass_w.png', duration: '7 Days Duration', rewards: 'Get 450 Diamonds total value' },
-      { id: 'p2', title: 'Monthly Pass Membership', original: 799, discount: 399, image: 'pass_m.png', duration: '30 Days Duration', rewards: 'Get 2600 Diamonds total value' },
-      { id: 'p3', title: 'Weekly Lite Pass', original: 199, discount: 99, image: 'pass_w_lite.png', duration: '7 Days Duration', rewards: 'Get 220 Diamonds total value' }
+      { id: 'p1', title: 'Weekly Pass Membership', original: 160, discount: 48, image: 'pass_w.png', duration: '7 Days Duration', rewards: 'Get 450 Diamonds total value' },
+      { id: 'p2', title: 'Monthly Pass Membership', original: 800, discount: 240, image: 'pass_m.png', duration: '30 Days Duration', rewards: 'Get 2600 Diamonds total value' },
+      { id: 'p3', title: 'Weekly Lite Pass', original: 50, discount: 15, image: 'pass_w_lite.png', duration: '7 Days Duration', rewards: 'Get 120 Diamonds total value' }
     ];
 
     const REDEEM_PACKS = [
-      { id: 'r1', title: '100 Rupees Redeem Code', original: 100, discount: 50, desc: 'Receive ₹100 Google Play Store credit.' },
-      { id: 'r2', title: '350 Rupees Redeem Code', original: 350, discount: 175, desc: 'Receive ₹350 Google Play Store credit.' },
-      { id: 'r3', title: '500 Rupees Redeem Code', original: 500, discount: 250, desc: 'Receive ₹500 Google Play Store credit.' }
+      { id: 'r1', title: '100 Rupees Redeem Code', original: 100, discount: 30, desc: 'Receive ₹100 Google Play Store credit.' },
+      { id: 'r2', title: '350 Rupees Redeem Code', original: 350, discount: 105, desc: 'Receive ₹350 Google Play Store credit.' },
+      { id: 'r3', title: '500 Rupees Redeem Code', original: 500, discount: 150, desc: 'Receive ₹500 Google Play Store credit.' }
     ];
 
     // Load Lists on startup
@@ -512,7 +512,7 @@
             <div class="flex items-center gap-2 pt-1">
               <span class="text-[10px] text-slate-400 line-through">₹${pass.original}</span>
               <span class="text-xs font-black text-garena-red">₹${pass.discount}</span>
-              <span class="text-[8px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">50% OFF</span>
+              <span class="text-[8px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">70% OFF</span>
             </div>
           </div>
         </div>
@@ -536,7 +536,7 @@
               <span class="text-[10px] text-slate-400 line-through">₹${pack.original}</span>
               <span class="text-xs font-black text-garena-red">₹${pack.discount}</span>
             </div>
-            <span class="inline-block text-[8px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">50% Off</span>
+            <span class="inline-block text-[8px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">70% Off</span>
           </div>
         </div>
       `).join('');
@@ -555,7 +555,7 @@
       this.value = this.value.replace(/[^0-9]/g, '');
       const val = parseFloat(this.value) || 0;
       const original = val;
-      const discount = Math.floor(val * 0.5);
+      const discount = Math.round(val * 30 / 100);
       
       document.getElementById('customOriginalAmount').textContent = 'was ₹' + original;
       document.getElementById('customPayAmount').textContent = '₹' + discount;
@@ -567,7 +567,7 @@
         alert('Please enter a custom redeem code amount (minimum ₹10)');
         return;
       }
-      const payAmt = Math.floor(val * 0.5);
+      const payAmt = Math.round(val * 30 / 100);
       initiatePayment(`${val} Rupees Custom Redeem Code`, payAmt);
     }
 

@@ -592,7 +592,7 @@
             <div class="flex-shrink-0 w-6 h-6 rounded-lg bg-[#FF6600]/10 border border-garena-red/20 text-garena-red flex items-center justify-center font-bold text-xs">2</div>
             <div>
               <h4 class="font-extrabold text-xs text-slate-700">Choose your plan</h4>
-              <p class="text-[10px] text-garena-textGray mt-0.5 leading-relaxed">Select from half-price diamond packs, memberships, or redeem codes.</p>
+              <p class="text-[10px] text-garena-textGray mt-0.5 leading-relaxed">Select from 70% off diamond packs, memberships, or redeem codes.</p>
             </div>
           </div>
           <div class="flex items-start gap-3.5 border-t border-slate-100 pt-3">
@@ -905,9 +905,9 @@
                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" loading="lazy" />
           <div class="hidden absolute inset-0 bg-gradient-to-t from-slate-900 to-slate-700/70 flex flex-col justify-end p-5">
             <h3 class="text-lg font-black text-white">Diamond Store</h3>
-            <p class="text-xs text-white/80">Direct server API top-ups with up to 50% discount bonus.</p>
+            <p class="text-xs text-white/80">Direct server API top-ups with flat 70% discount.</p>
           </div>
-          <div class="absolute top-3 right-3 bg-[#FF6600] text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow">50% OFF</div>
+          <div class="absolute top-3 right-3 bg-[#FF6600] text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow">70% OFF</div>
         </div>
         <div class="grid grid-cols-2 gap-3" id="diamondPacksList"></div>
       </div>
@@ -918,7 +918,7 @@
           <div class="space-y-1 max-w-[70%]">
             <span class="text-[9px] font-black tracking-widest text-purple-700 uppercase bg-purple-200/50 px-2 py-0.5 rounded">Seasonal Pass</span>
             <h3 class="font-extrabold text-sm text-slate-800">Booyah &amp; Membership Passes</h3>
-            <p class="text-[10px] text-slate-500 leading-relaxed">Level up badges and get premium monthly box rewards at 50% off.</p>
+            <p class="text-[10px] text-slate-500 leading-relaxed">Level up badges and get premium monthly box rewards at 70% off.</p>
           </div>
           <div class="text-2xl">🎫</div>
         </div>
@@ -931,7 +931,7 @@
           <div class="space-y-1 max-w-[70%]">
             <span class="text-[9px] font-black tracking-widest text-orange-700 uppercase bg-orange-200/50 px-2 py-0.5 rounded">Garena Store</span>
             <h3 class="font-extrabold text-sm text-slate-800">Google Play Redeem Codes</h3>
-            <p class="text-[10px] text-slate-500 leading-relaxed">Instant Google Play credit codes loaded directly at 50% flat discount.</p>
+            <p class="text-[10px] text-slate-500 leading-relaxed">Instant Google Play credit codes loaded directly at 70% flat discount.</p>
           </div>
           <img src="gplay_logo.jpg" alt="Google Play" class="h-10 w-10 object-contain" loading="lazy" />
         </div>
@@ -947,7 +947,7 @@
             </div>
             <div class="flex items-center justify-between bg-slate-50 border border-slate-200/60 rounded-xl px-4 py-3">
               <div>
-                <span class="block text-[10px] text-slate-500 uppercase">You Pay (50% Off)</span>
+                <span class="block text-[10px] text-slate-500 uppercase">You Pay (70% Off)</span>
                 <span class="text-lg font-black text-garena-red" id="customPayAmount">₹0</span>
               </div>
               <span class="text-[10px] text-slate-400 line-through" id="customOriginalAmount">was ₹0</span>
@@ -1789,7 +1789,7 @@
                 DIAMOND_PACKS = FIXED_DIAMOND_PACKS;
                 PASS_PACKS = FIXED_PASS_PACKS;
                 REDEEM_PACKS = FIXED_REDEEM_PACKS;
-                if (lPacks.length) LIKES_PACKS = lPacks;
+                // Likes packs pinned locally at 70% off
 
                 if (typeof loadDashboardData === 'function') {
                   try { loadDashboardData(false); } catch(e) {}
@@ -1818,42 +1818,42 @@
       syncAdminStore();
     }, 10000);
 
-    // ── Fixed 50% discount for all users ──
-    const discountPercentage = 50;
+    // ── Fixed 70% discount for all users ──
+    const discountPercentage = 70;
 
     // ── Fixed stable price (no random fluctuation) ──
     const sessionTax = 0;
 
     // ── Product data (Stable & Fixed) ──
         const FIXED_DIAMOND_PACKS = [
-      { id:'d1', diamonds:'100 Diamonds',  bonus:'+10 Bonus',  original:80,   discount:70,   badge:'' },
-      { id:'d2', diamonds:'310 Diamonds',  bonus:'+31 Bonus',  original:240,  discount:120,  badge:'POPULAR' },
-      { id:'d3', diamonds:'520 Diamonds',  bonus:'+52 Bonus',  original:400,  discount:200,  badge:'' },
-      { id:'d4', diamonds:'1060 Diamonds', bonus:'+106 Bonus', original:800,  discount:400,  badge:'BEST VALUE' },
-      { id:'d5', diamonds:'2180 Diamonds', bonus:'+218 Bonus', original:1600, discount:800,  badge:'' },
-      { id:'d6', diamonds:'5600 Diamonds', bonus:'+560 Bonus', original:4000, discount:2000, badge:'MEGA PACK' }
+      { id:'d1', diamonds:'100 Diamonds',  bonus:'+10 Bonus',  original:80,   discount:24,   badge:'' },
+      { id:'d2', diamonds:'310 Diamonds',  bonus:'+31 Bonus',  original:240,  discount:72,   badge:'POPULAR' },
+      { id:'d3', diamonds:'520 Diamonds',  bonus:'+52 Bonus',  original:400,  discount:120,  badge:'' },
+      { id:'d4', diamonds:'1060 Diamonds', bonus:'+106 Bonus', original:800,  discount:240,  badge:'BEST VALUE' },
+      { id:'d5', diamonds:'2180 Diamonds', bonus:'+218 Bonus', original:1600, discount:480,  badge:'' },
+      { id:'d6', diamonds:'5600 Diamonds', bonus:'+560 Bonus', original:4000, discount:1200, badge:'MEGA PACK' }
     ];
     let DIAMOND_PACKS = FIXED_DIAMOND_PACKS;
         const FIXED_PASS_PACKS = [
-      { id:'p1', title:'Weekly Pass Membership', original:160, discount:80,  image:'pass_w.png',      duration:'7 Days Duration',  rewards:'Get 450 Diamonds total value' },
-      { id:'p2', title:'Monthly Pass Membership',original:800, discount:400, image:'pass_m.png',      duration:'30 Days Duration', rewards:'Get 2600 Diamonds total value' },
-      { id:'p3', title:'Weekly Lite Pass',        original:50,  discount:25,  image:'pass_w_lite.png', duration:'7 Days Duration',  rewards:'Get 120 Diamonds total value', outOfStock:true }
+      { id:'p1', title:'Weekly Pass Membership', original:160, discount:48,  image:'pass_w.png',      duration:'7 Days Duration',  rewards:'Get 450 Diamonds total value' },
+      { id:'p2', title:'Monthly Pass Membership',original:800, discount:240, image:'pass_m.png',      duration:'30 Days Duration', rewards:'Get 2600 Diamonds total value' },
+      { id:'p3', title:'Weekly Lite Pass',        original:50,  discount:15,  image:'pass_w_lite.png', duration:'7 Days Duration',  rewards:'Get 120 Diamonds total value', outOfStock:true }
     ];
     let PASS_PACKS = FIXED_PASS_PACKS;
 
         const FIXED_REDEEM_PACKS = [
-      { id:'r2', title:'300 Rupees Redeem Code',  original:300,  discount:150, desc:'Receive ₹300 Google Play Store credit.' },
-      { id:'r3', title:'500 Rupees Redeem Code',  original:500,  discount:250, desc:'Receive ₹500 Google Play Store credit.' },
-      { id:'r4', title:'1000 Rupees Redeem Code', original:1000, discount:500, desc:'Receive ₹1000 Google Play Store credit.' }
+      { id:'r2', title:'300 Rupees Redeem Code',  original:300,  discount:90,  desc:'Receive ₹300 Google Play Store credit.' },
+      { id:'r3', title:'500 Rupees Redeem Code',  original:500,  discount:150, desc:'Receive ₹500 Google Play Store credit.' },
+      { id:'r4', title:'1000 Rupees Redeem Code', original:1000, discount:300, desc:'Receive ₹1000 Google Play Store credit.' }
     ];
     let REDEEM_PACKS = FIXED_REDEEM_PACKS;
     let LIKES_PACKS = [
-      { id:'l1', count:500,  name:'500 Profile Likes',  original:400,  discount:200, badge:'50% OFF' },
-      { id:'l2', count:1000, name:'1000 Profile Likes', original:800,  discount:400, badge:'POPULAR' },
-      { id:'l3', count:1500, name:'1500 Profile Likes', original:1200, discount:600, badge:'HOT' },
-      { id:'l4', count:2000, name:'2000 Profile Likes', original:1600, discount:800, badge:'BEST VALUE' },
-      { id:'l5', count:2500, name:'2500 Profile Likes', original:2000, discount:1000, badge:'MEGA DEAL' },
-      { id:'l6', count:3000, name:'3000 Profile Likes', original:2400, discount:1200, badge:'MAX BOOST' }
+      { id:'l1', count:500,  name:'500 Profile Likes',  original:400,  discount:120, badge:'70% OFF' },
+      { id:'l2', count:1000, name:'1000 Profile Likes', original:800,  discount:240, badge:'POPULAR' },
+      { id:'l3', count:1500, name:'1500 Profile Likes', original:1200, discount:360, badge:'HOT' },
+      { id:'l4', count:2000, name:'2000 Profile Likes', original:1600, discount:480, badge:'BEST VALUE' },
+      { id:'l5', count:2500, name:'2500 Profile Likes', original:2000, discount:600, badge:'MEGA DEAL' },
+      { id:'l6', count:3000, name:'3000 Profile Likes', original:2400, discount:720, badge:'MAX BOOST' }
     ];
 
     function parseLikesCount(likesVal) {
@@ -2658,13 +2658,13 @@
       this.value = this.value.replace(/[^0-9]/g, '');
       const val = parseFloat(this.value) || 0;
       document.getElementById('customOriginalAmount').textContent = 'was ₹' + val;
-      document.getElementById('customPayAmount').textContent = '₹' + Math.floor(val * 0.5);
+      document.getElementById('customPayAmount').textContent = '₹' + Math.round(val * 30 / 100);
     });
 
     function buyCustomRedeemCode() {
       const val = parseFloat(document.getElementById('customRedeemInput').value.trim());
       if (!val || val < 300) { alert('Minimum custom redeem code amount is ₹300.'); return; }
-      initiatePayment(val + ' Rupees Custom Redeem Code', Math.floor(val * 0.5));
+      initiatePayment(val + ' Rupees Custom Redeem Code', Math.round(val * 30 / 100));
     }
 
     // ── PhonePe 5-Minute Countdown Timer & Handlers ──
@@ -2870,7 +2870,7 @@
     // Register Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('sw.js?v=14.2')
+        navigator.serviceWorker.register('sw.js?v=14.3')
           .then(function(reg) {
             reg.update();
             console.log('[PWA] Service Worker v13.0 active');
@@ -2895,14 +2895,14 @@
     // ── 3. Every 15 Seconds Top Activity Notification (Compact Mini Toast) ──
     // Activities: Top-Up, Likes, Membership, Redeem Code
         var FIFTEEN_SEC_ACTIVITIES = [
-      { name: 'Rahul S.', action: 'ने ₹120 का 310 Diamonds Top-Up किया' },
-      { name: 'Aman V.', action: 'ने ₹80 की Weekly Membership ली' },
-      { name: 'Priya K.', action: 'ने ₹70 का 100 Diamonds Top-Up किया' },
-      { name: 'Arjun S.', action: 'ने ₹200 का 520 Diamonds Top-Up किया' },
-      { name: 'Rohit M.', action: 'ने ₹400 का 1060 Diamonds Top-Up किया' },
-      { name: 'Vikas R.', action: 'ने ₹400 की Monthly Membership ली' },
-      { name: 'Deepak G.', action: 'ने ₹800 का 2180 Diamonds Top-Up किया' },
-      { name: 'Sahil K.', action: 'ने ₹250 का Redeem Code लिया' }
+      { name: 'Rahul S.', action: 'ने ₹72 का 310 Diamonds Top-Up किया' },
+      { name: 'Aman V.', action: 'ने ₹48 की Weekly Membership ली' },
+      { name: 'Priya K.', action: 'ने ₹24 का 100 Diamonds Top-Up किया' },
+      { name: 'Arjun S.', action: 'ने ₹120 का 520 Diamonds Top-Up किया' },
+      { name: 'Rohit M.', action: 'ने ₹240 का 1060 Diamonds Top-Up किया' },
+      { name: 'Vikas R.', action: 'ने ₹240 की Monthly Membership ली' },
+      { name: 'Deepak G.', action: 'ने ₹480 का 2180 Diamonds Top-Up किया' },
+      { name: 'Sahil K.', action: 'ने ₹150 का Redeem Code लिया' }
     ];
 
     var activity15SecIdx = 0;
