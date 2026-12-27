@@ -1,5 +1,5 @@
-// Free Fire India PWA Service Worker v13.0
-const CACHE_NAME = 'ff-india-pwa-v13.0';
+// Free Fire India PWA Service Worker v14.0
+const CACHE_NAME = 'ff-india-pwa-v14.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const STATIC_ASSETS = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './garena_logo.png',
-  './ff_india_logo.jpg'
+  './ff_india_logo.png?v=2'
 ];
 
 // Install: Cache essential app shell assets for offline reliability
