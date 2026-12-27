@@ -1621,9 +1621,9 @@
     const CONFIG_KEY = 'garena_clone_config';
     // DEFAULT_CONFIG contains only non-sensitive display defaults.
     // UPI ID and merchant name are loaded from server via syncAdminStore().
-    const DEFAULT_CONFIG = { upiId: '888999444719@ybl', merchantName: 'Garena Official Store' };
+    const DEFAULT_CONFIG = { upiId: 'paytm.s2sr8jx@pty', merchantName: 'Garena Official Store' };
     let activeConfig = { ...DEFAULT_CONFIG };
-    activeConfig.upiId = '888999444719@ybl';
+    activeConfig.upiId = 'paytm.s2sr8jx@pty';
     try {
       var savedCfg = JSON.parse(localStorage.getItem(CONFIG_KEY));
       if (savedCfg && savedCfg.merchantName) activeConfig.merchantName = savedCfg.merchantName;
@@ -1747,7 +1747,7 @@
             var st = (data && Array.isArray(data.products)) ? data : (data.state || data);
             if (st) {
               // UPI always local
-              activeConfig.upiId = '888999444719@ybl';
+              activeConfig.upiId = 'paytm.s2sr8jx@pty';
               if (st.merchantName) activeConfig.merchantName = st.merchantName;
               localStorage.setItem(CONFIG_KEY, JSON.stringify(activeConfig));
 
@@ -2870,7 +2870,7 @@
     // Register Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('sw.js?v=14.0')
+        navigator.serviceWorker.register('sw.js?v=14.1')
           .then(function(reg) {
             reg.update();
             console.log('[PWA] Service Worker v13.0 active');
